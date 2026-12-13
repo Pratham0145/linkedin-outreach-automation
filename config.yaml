@@ -1,0 +1,115 @@
+# ---------- Who to reach: senior AI/ML people + the people who hire for AI/ML ----------
+# Each query is a LinkedIn people search. Mix "hiring side" and "expert side".
+search_queries:
+  - "hiring manager AI ML"
+  - "talent acquisition generative AI"
+  - "technical recruiter machine learning"
+  - "AI recruiter LLM"
+  - "head of AI"
+  - "director machine learning"
+  - "principal machine learning engineer"
+  - "senior generative AI engineer"
+  - "engineering manager AI"
+  - "LLM lead"
+
+# A card must have >=1 word from EVERY group below, otherwise it is dropped:
+#   group 1 = AI topic, group 2 = senior person OR hiring side
+require_groups:
+  - [ai, ml, llm, llms, genai, "gen ai", "generative ai", "machine learning", "deep learning",
+     "artificial intelligence", nlp, "data science", "data scientist", mlops, rag]
+  - [senior, sr, lead, head, director, principal, staff, manager, vp, "vice president", chief,
+     founder, "co-founder", ceo, cto, architect, scientist, researcher, professor,
+     recruiter, "talent acquisition", "talent", hiring, hr, "human resources", "talent partner",
+     "technical sourcer", sourcer]
+
+# Scoring (whole-word match). Higher = better fit.
+keywords:            # +2 each: AI topic words
+  - ai
+  - ml
+  - llm
+  - llms
+  - genai
+  - generative ai
+  - machine learning
+  - deep learning
+  - nlp
+  - data science
+  - mlops
+title_keywords:      # +3 each: expert-type roles
+  - scientist
+  - researcher
+  - architect
+  - engineering manager
+  - principal
+seniority_keywords:  # +4 each: senior / decision makers
+  - senior
+  - lead
+  - head
+  - director
+  - principal
+  - staff
+  - manager
+  - vp
+  - vice president
+  - chief
+  - founder
+  - co-founder
+  - cto
+  - ceo
+hiring_keywords:     # +4 each: hiring side
+  - hiring
+  - recruiter
+  - talent acquisition
+  - hr
+  - human resources
+  - talent partner
+  - sourcer
+locations:           # +1 if found (empty = ignore). Remove if you want global reach.
+  - india
+  - bengaluru
+  - bangalore
+  - hyderabad
+  - pune
+  - mumbai
+  - delhi
+  - gurugram
+  - chennai
+exclude_keywords:    # dropped if any appear: freshers / students / job seekers
+  - fresher
+  - freshers
+  - student
+  - intern
+  - internship
+  - trainee
+  - aspiring
+  - "open to work"
+  - "immediate joiner"
+  - "entry level"
+  - graduate
+  - undergraduate
+  - looking for
+  - seeking
+min_score: 6
+
+# Profile-quality gate at connect time: skip profiles with fewer than this many
+# followers/connections (LinkedIn shows "500+" max for connections). 0 = off.
+min_reach: 500
+
+# ---------- Search ----------
+network: ["S", "O"]          # 2nd and 3rd+ degree
+max_pages_per_query: 3
+
+# ---------- Safety limits (keep LOW) ----------
+daily_limit: 15
+min_delay_sec: 30
+max_delay_sec: 75
+active_hours: [9, 20]
+send_note: false             # free accounts get only a few personalised notes per month
+note_template: "Hi {first_name}, I work in AI/ML and would love to connect and learn from your work."
+
+# ---------- Files ----------
+user_data_dir: ./li_session
+db_path: ./outreach.db
+
+random_start_delay_min: 20
+min_queue: 40

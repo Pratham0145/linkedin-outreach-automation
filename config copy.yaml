@@ -1,0 +1,50 @@
+# ---------- Targeting (edit me) ----------
+# Leave search_queries empty to auto-build them from profile.json (made by `init-profile`)
+search_queries:
+  - "Ai ml ENGINEER"
+  - "AI automation engineer"
+  - "n8n developer"
+  - "web scraping engineer"
+
+# Scoring: higher = better match to the personas you want
+keywords:            # +2 each if found in the card text
+  - automation
+  - n8n
+  - python
+  - scraping
+  - ai
+title_keywords:      # +3 each
+  - engineer
+  - developer
+  - founder
+  - architect
+locations:           # +1 if found (leave empty to ignore)
+  - india
+  - bengaluru
+exclude_keywords:    # lead is dropped if any appear
+  - recruiter
+  - talent acquisition
+  - student
+  - open to work
+  - trainee
+  - intern
+  - fresher
+  - immediate joiner
+  - qa
+min_score: 4
+
+# ---------- Search ----------
+network: ["S", "O"]          # 2nd and 3rd+ degree
+max_pages_per_query: 3
+
+# ---------- Safety limits (keep LOW) ----------
+daily_limit: 15
+min_delay_sec: 30
+max_delay_sec: 75
+active_hours: [9, 20]        # only send between these local hours
+send_note: false             # free accounts: only a few notes/month
+note_template: "Hi {first_name}, our work overlaps a lot - would be great to connect."
+
+# ---------- Files ----------
+user_data_dir: ./li_session
+db_path: ./outreach.db

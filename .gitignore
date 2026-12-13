@@ -1,0 +1,31 @@
+# --- secrets & local state: never commit ---
+li_session/
+*.db
+*.db-journal
+outreach.db
+profile.json
+NEEDS_LOGIN.txt
+*.log
+!run.log
+logs/*
+!logs/.gitkeep
+debug/*
+!debug/.gitkeep
+.cachepip/
+cachepycache/
+.cachepycache/
+
+# --- data exports may contain people's names & headlines ---
+# They are safe to commit if you want to keep history, otherwise uncomment:
+# all_leads.csv
+# sent_requests.csv
+# activity_log.csv
+
+# --- python / pip caches ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+cachepip/
+cachepycache/
